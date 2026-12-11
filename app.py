@@ -1,40 +1,114 @@
 import streamlit as st
 
 # --- CONFIGURATION ---
-PASSCODE = "1234"
+PASSCODE = "1112"
 
 BESTIE_REASONS = [
     {
         "badge": "Reason 01",
         "title": "Main-Character Energy ✨",
-        "note": "You walk into any room and immediately make the atmosphere warmer and brighter.",
+        "note": "You walk into any room and somehow make everything feel brighter. Your presence has its own magic, and you never even realize how much happiness you bring to the people around you.",
     },
     {
         "badge": "Reason 02",
         "title": "Always Having My Back 🤍",
-        "note": "Whether it's a quick vent or a big decision, I know I can count on you.",
+        "note": "No matter what happens, knowing that I have someone like you makes everything feel a little easier. You make me feel supported, understood, and never alone.",
     },
     {
         "badge": "Reason 03",
         "title": "Effortless Hangouts 🌸",
-        "note": "Even doing nothing turns into the best stories and hardest laughs.",
+        "note": "Even the most ordinary moments become unforgettable when I'm with you. We don't need fancy plans or special places because your company is enough to make any day special.",
     },
     {
         "badge": "Reason 04",
         "title": "Genuine Kindness 🌷",
-        "note": "The way you care for people around you is one of your best traits.",
+        "note": "The way you care about others, notice little things, and make people feel valued says so much about your heart. Your kindness is something that makes you truly special.",
+    },
+    {
+        "badge": "Reason 05",
+        "title": "Your Beautiful Smile 🦋",
+        "note": "Your smile has a way of making even the dullest moments feel better. I hope you always have countless reasons to smile because you deserve a happiness that never fades.",
+    },
+    {
+        "badge": "Reason 06",
+        "title": "My Personal Therapist 😂",
+        "note": "I can tell you the most confusing stories, overthink the smallest things, and repeat the same problem a hundred times, and somehow you still listen to me. Honestly, you deserve an award for your patience.",
+    },
+    {
+        "badge": "Reason 07",
+        "title": "Unlimited Laughter 🤣",
+        "note": "Some of our funniest moments probably wouldn't make sense to anyone else. Our random jokes, silly conversations, and uncontrollable laughter are memories I never want to forget.",
+    },
+    {
+        "badge": "Reason 08",
+        "title": "The Comfort of Being Myself 🫶",
+        "note": "With you, I never have to pretend to be perfect or hide my weird side. I can be completely myself without worrying about being judged, and that comfort means more than words can explain.",
+    },
+    {
+        "badge": "Reason 09",
+        "title": "Your Strong Personality 👑",
+        "note": "I admire the way you handle things, stand for yourself, and keep moving forward even when life gets difficult. You are stronger than you sometimes realize, and I hope you never forget that.",
+    },
+    {
+        "badge": "Reason 10",
+        "title": "Random Conversations 💌",
+        "note": "From serious discussions to the most useless topics in the world, I love how we can talk about absolutely anything. Even a simple conversation with you can become the highlight of my day.",
+    },
+    {
+        "badge": "Reason 11",
+        "title": "Your Unpredictable Madness 🤪",
+        "note": "You have a special talent for turning normal situations into complete chaos, and honestly, that's one of my favourite things about you. Life would be so boring without your crazy side.",
+    },
+    {
+        "badge": "Reason 12",
+        "title": "A Heart Full of Love ❤️",
+        "note": "You have so much love to give, even through the smallest gestures. The way you make people feel important and cared for is beautiful, and I hope you receive the same love in return.",
+    },
+    {
+        "badge": "Reason 13",
+        "title": "My Secret Keeper 🔐",
+        "note": "It's such a beautiful feeling to have someone I can share my thoughts, secrets, embarrassing stories, and random worries with. Thank you for being someone I can trust without hesitation.",
+    },
+    {
+        "badge": "Reason 14",
+        "title": "Your Little Habits 🌻",
+        "note": "It's not always the big things that make someone special. Sometimes it's your expressions, your reactions, your way of talking, and those little habits that make you uniquely YOU.",
+    },
+    {
+        "badge": "Reason 15",
+        "title": "Making Ordinary Days Special 🌈",
+        "note": "You don't need to do anything extraordinary to make me happy. Just having you around, sharing a laugh, or spending a little time together is enough to turn an ordinary day into a beautiful memory.",
+    },
+    {
+        "badge": "Reason 16",
+        "title": "Your Endless Support 🌺",
+        "note": "You encourage me in ways you might not even notice. Whether I'm excited about something or doubting myself, your support reminds me that I can keep going and believe in myself.",
+    },
+    {
+        "badge": "Reason 17",
+        "title": "Beautiful Inside and Out 🪞",
+        "note": "Your beauty isn't limited to your appearance. It's in your thoughts, your personality, your kindness, your laughter, and the way you make people feel. You are beautiful in so many different ways.",
+    },
+    {
+        "badge": "Reason 18",
+        "title": "Unforgettable Memories 📸",
+        "note": "Every little moment we have shared has become a part of my favourite memories. I wish we could pause time sometimes, just to enjoy those moments a little longer and create a million more together.",
+    },
+    {
+        "badge": "Reason 19",
+        "title": "One of My Favourite Blessings 🧿",
+        "note": "Having you in my life is something I genuinely appreciate. Among all the people we meet, finding someone with whom we can share such a beautiful bond is rare, and I'm grateful for it.",
+    },
+    {
+        "badge": "Reason 20",
+        "title": "Simply Because You're YOU ♾️",
+        "note": "I could write a thousand reasons and still never explain completely why you mean so much to me. You don't have to be perfect, do anything special, or prove your worth. Just being you is already enough.",
     },
 ]
 
-BIRTHDAY_COUPONS = [
-    "🎧 Unlimited emergency listening & pep-talk pass",
-    "👑 Official Birthday VIP right to skip any small favor",
-    "🌟 One custom birthday surprise of your choice this year",
-]
-
 st.set_page_config(
-    page_title="Happy Birthday Bestie 🎂",
-    page_icon="💌",
+    page_title="Happy 20th Birthday my dear masha💕💕 with all these 20 reasons",
+    page_icon="😍",
     layout="centered",
     initial_sidebar_state="collapsed",
 )
@@ -213,7 +287,6 @@ defaults = {
     "envelope_open": False,
     "candles_blown": False,
     "hug_accepted": False,
-    "claimed_coupon": None,
     "saved_wishes": ["More peace, confidence, and big wins this year ✨"],
 }
 for k, v in defaults.items():
@@ -229,8 +302,8 @@ def go(step_name: str):
 st.markdown(
     """
     <div class="top-bar">
-        <div class="top-bar-tag">Birthday Surprise Web App</div>
-        <div class="top-bar-title">Happy Birthday, Bestie ✨</div>
+        <div class="top-bar-tag">Happy happy birthday Ayesha</div>
+        <div class="top-bar-title">Happy Birthday, Masha ✨</div>
     </div>
     """,
     unsafe_allow_html=True,
@@ -342,13 +415,13 @@ elif st.session_state.step == "greeting":
         """,
         unsafe_allow_html=True,
     )
-    if st.button("🌟 Bestie Highlights & Coupons"):
+    if st.button("🌟 Bestie Highlights"):
         go("reasons")
         st.rerun()
     st.markdown("</div>", unsafe_allow_html=True)
 
 # =========================================================
-# 4. BESTIE HIGHLIGHTS & BIRTHDAY COUPONS
+# 4. BESTIE HIGHLIGHTS
 # =========================================================
 elif st.session_state.step == "reasons":
     st.markdown(
@@ -356,7 +429,7 @@ elif st.session_state.step == "reasons":
         <div class="phone-card">
             <h2 style="text-align: center; font-size: 2.1rem; margin-bottom: 4px;">Why You're Iconic 🤍</h2>
             <p style="text-align: center; color: #3D4F6E; margin-bottom: 18px;">
-                A few reasons you're the best, plus a birthday perk to claim.
+                A few reasons you're the best.
             </p>
         """,
         unsafe_allow_html=True,
@@ -375,15 +448,6 @@ elif st.session_state.step == "reasons":
                 """,
                 unsafe_allow_html=True,
             )
-
-    st.markdown("<h3 style='text-align: center; margin-top: 12px;'>Claim One Birthday Coupon 🎟️</h3>", unsafe_allow_html=True)
-    for idx, coupon in enumerate(BIRTHDAY_COUPONS):
-        if st.button(coupon, key=f"coupon_{idx}"):
-            st.session_state.claimed_coupon = coupon
-            st.rerun()
-
-    if st.session_state.claimed_coupon:
-        st.success(f"Claimed: {st.session_state.claimed_coupon}")
 
     st.markdown("<br>", unsafe_allow_html=True)
     if st.button("💌 Read Birthday Letter"):
@@ -419,11 +483,27 @@ elif st.session_state.step == "envelope":
             """
             <div class="letter-box" style="text-align: left;">
                 <strong>Happy Birthday, Bestie! 🎂✨</strong><br><br>
-                Today is your special day, and I just want to pray that every blessing, peace of mind,
-                and happiness fills your life. May every dream you hold close come true, and may every
-                step ahead be brighter than the last.<br><br>
-                I'm so grateful for all the laughs, talks, and memories we've shared. Thank you for being
-                such an amazing friend!
+                <h3>Happy Birthday to My Forever Best Friend! ❤️🎂</h3>
+
+I honestly don't know where to start because there are so many things I want to say to you. Today is not just your birthday; it's a day to celebrate the existence of someone who makes life a little more beautiful just by being in it.<br><br>
+
+You are not just my best friend; you are one of my favourite person to share random thoughts with, laugh over silly things, talk about absolutely nothing, and create memories that I'll cherish forever. Sometimes I wonder how one person can be so special without even trying. And that's exactly what you are!<br><br>
+
+I hope you always find reasons to smile, even on your hardest days. I hope life gives you everything your heart secretly wishes for. May you achieve all your dreams, meet beautiful opportunities, and never lose the beautiful person you are.<br><br>
+
+I want you to know that you never have to pretend to be someone else around me. Be crazy, be emotional, be annoying, be yourself. I'll always appreciate the real you.<br><br>
+
+Thank you for being the person you are. Thank you for all the laughter, unforgettable moments, random conversations, and little things that might seem ordinary but mean so much to me.<br><br>
+
+One thing I wish for us is that no matter how busy life gets, how much we grow, or how many new chapters we enter, we never become strangers. I want us to look back years from now and laugh at how crazy we were.<br><br>
+
+And please remember, you deserve happiness that doesn't come with conditions, love that doesn't hurt, and success that makes you proud of yourself.<br><br>
+
+<b>Happy Birthday once again, my favourite human!</b> Never stop shining, never stop dreaming, and never forget how precious you are.<br><br>
+
+Lots of love, hugs, and endless birthday wishes! ❤️🫂<br><br>
+
+<b>Forever your bestie! ♾️💕</b>
             </div>
             """,
             unsafe_allow_html=True,
@@ -435,7 +515,7 @@ elif st.session_state.step == "envelope":
     st.markdown("</div>", unsafe_allow_html=True)
 
 # =========================================================
-# 6. NEW PAGE: BIRTHDAY WISH JAR FOR HER
+# 6. BIRTHDAY WISH JAR FOR HER
 # =========================================================
 elif st.session_state.step == "wish_jar":
     st.markdown(
