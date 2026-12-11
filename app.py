@@ -193,6 +193,36 @@ st.markdown(
             max-width: 260px;
         }
 
+        .milestone-20 {
+            background: linear-gradient(135deg, #0D1C36 0%, #1B345E 100%);
+            border: 2px solid #D6B480;
+            border-radius: 24px;
+            padding: 24px 20px;
+            color: #FAF6F0;
+            margin: 14px 0 18px 0;
+            box-shadow: 0 12px 26px rgba(13, 28, 54, 0.18);
+        }
+        .milestone-number {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 4.2rem;
+            font-weight: 700;
+            line-height: 1;
+            color: #F2D8AE;
+        }
+        .milestone-pill {
+            display: inline-block;
+            background: rgba(242, 216, 174, 0.16);
+            border: 1px solid #D6B480;
+            color: #F4E2C4;
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            padding: 5px 14px;
+            border-radius: 999px;
+            margin-bottom: 10px;
+        }
+
         .reason-tile {
             background: #FAF6F0;
             border: 1.5px solid #D2BC9B;
@@ -200,7 +230,7 @@ st.markdown(
             padding: 14px 16px;
             box-shadow: 0 8px 18px rgba(15, 32, 61, 0.1);
             margin-bottom: 14px;
-            min-height: 135px;
+            min-height: 165px;
         }
         .reason-badge {
             display: inline-block;
@@ -280,7 +310,7 @@ st.markdown(
 
 # --- SESSION STATE ---
 defaults = {
-    "step": "passcode",  # passcode -> invite -> greeting -> reasons -> envelope -> wish_jar -> cake -> hug -> finale
+    "step": "passcode",  # passcode -> invite -> greeting -> twenty -> reasons -> envelope -> wish_jar -> cake -> hug -> finale
     "entered_pin": "",
     "wrong_pin": False,
     "declined_count": 0,
@@ -293,7 +323,7 @@ for k, v in defaults.items():
     if k not in st.session_state:
         st.session_state[k] = list(v) if isinstance(v, list) else v
 
-STEPS_ORDER = ["passcode", "invite", "greeting", "reasons", "envelope", "wish_jar", "cake", "hug", "finale"]
+STEPS_ORDER = ["passcode", "invite", "greeting", "twenty", "reasons", "envelope", "wish_jar", "cake", "hug", "finale"]
 
 def go(step_name: str):
     st.session_state.step = step_name
@@ -415,21 +445,51 @@ elif st.session_state.step == "greeting":
         """,
         unsafe_allow_html=True,
     )
-    if st.button("🌟 Bestie Highlights"):
+    if st.button("👑 Celebrate Turning 20"):
+        go("twenty")
+        st.rerun()
+    st.markdown("</div>", unsafe_allow_html=True)
+
+# =========================================================
+# 4. HAPPY 20TH BIRTHDAY MILESTONE PAGE
+# =========================================================
+elif st.session_state.step == "twenty":
+    st.markdown(
+        """
+        <div class="phone-card" style="text-align: center;">
+            <div class="milestone-20">
+                <div class="milestone-pill">Chapter 20 Unlocked ✨</div>
+                <div class="milestone-number">20</div>
+                <h2 style="color: #FAF6F0; font-size: 2.2rem; margin: 8px 0 6px 0;">
+                    Happy 20th Birthday, Masha! 👑🎂
+                </h2>
+                <p style="color: #EED5AE; max-width: 500px; margin: 0 auto; line-height: 1.6;">
+                    Twenty years of your smile, kindness, and unforgettable energy—and your best decade is just beginning.
+                </p>
+            </div>
+            <p style="color: #263859; font-size: 1rem; margin-bottom: 18px;">
+                To celebrate you turning <b>20</b>, here are <b>20 reasons</b> why you're iconic and the absolute best.
+            </p>
+        """,
+        unsafe_allow_html=True,
+    )
+    if st.button("✨ See All 20 Reasons You're Iconic & Best"):
         go("reasons")
         st.rerun()
     st.markdown("</div>", unsafe_allow_html=True)
 
 # =========================================================
-# 4. BESTIE HIGHLIGHTS
+# 5. 20 REASONS YOU'RE ICONIC & BEST
 # =========================================================
 elif st.session_state.step == "reasons":
     st.markdown(
         """
         <div class="phone-card">
-            <h2 style="text-align: center; font-size: 2.1rem; margin-bottom: 4px;">Why You're Iconic 🤍</h2>
+            <h2 style="text-align: center; font-size: 2.1rem; margin-bottom: 4px;">
+                Happy 20th Birthday: 20 Reasons You're Iconic & Best 🤍
+            </h2>
             <p style="text-align: center; color: #3D4F6E; margin-bottom: 18px;">
-                A few reasons you're the best.
+                Twenty reasons why you're genuinely one of a kind.
             </p>
         """,
         unsafe_allow_html=True,
@@ -456,7 +516,7 @@ elif st.session_state.step == "reasons":
     st.markdown("</div>", unsafe_allow_html=True)
 
 # =========================================================
-# 5. ENVELOPE TAP -> LETTER REVEAL
+# 6. ENVELOPE TAP -> LETTER REVEAL
 # =========================================================
 elif st.session_state.step == "envelope":
     st.markdown(
@@ -515,7 +575,7 @@ Lots of love, hugs, and endless birthday wishes! ❤️🫂<br><br>
     st.markdown("</div>", unsafe_allow_html=True)
 
 # =========================================================
-# 6. BIRTHDAY WISH JAR FOR HER
+# 7. BIRTHDAY WISH JAR FOR HER
 # =========================================================
 elif st.session_state.step == "wish_jar":
     st.markdown(
@@ -549,7 +609,7 @@ elif st.session_state.step == "wish_jar":
     st.markdown("</div>", unsafe_allow_html=True)
 
 # =========================================================
-# 7. MAKE A BIRTHDAY WISH (Blow Candles)
+# 8. MAKE A BIRTHDAY WISH (Blow Candles)
 # =========================================================
 elif st.session_state.step == "cake":
     st.markdown(
@@ -592,7 +652,7 @@ elif st.session_state.step == "cake":
     st.markdown("</div>", unsafe_allow_html=True)
 
 # =========================================================
-# 8. VIRTUAL HUG & PLAYFUL POP-UP
+# 9. VIRTUAL HUG & PLAYFUL POP-UP
 # =========================================================
 elif st.session_state.step == "hug":
     st.markdown(
@@ -625,14 +685,14 @@ elif st.session_state.step == "hug":
     st.markdown("</div>", unsafe_allow_html=True)
 
 # =========================================================
-# 9. FINALE & REPLAY
+# 10. FINALE & REPLAY
 # =========================================================
 elif st.session_state.step == "finale":
     st.markdown(
         """
         <div class="phone-card" style="text-align: center;">
             <div style="font-size: 3.5rem;">🥂✨🎈</div>
-            <h2 style="font-size: 2.3rem; margin: 8px 0;">Happy Birthday Once Again!</h2>
+            <h2 style="font-size: 2.3rem; margin: 8px 0;">Happy 20th Birthday Once Again!</h2>
             <p style="color: #263859; max-width: 500px; margin: 0 auto 20px auto; line-height: 1.7;">
                 Here is to another year of friendship, growth, laughter, and unforgettable memories.
             </p>
