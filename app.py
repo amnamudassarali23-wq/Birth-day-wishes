@@ -1,41 +1,35 @@
-import os
 import streamlit as st
-from PIL import Image
 
 # --- CONFIGURATION ---
 PASSCODE = "1234"
 
-LOCAL_PHOTOS = [
+BESTIE_REASONS = [
     {
-        "path": r"C:\Users\DELL\Downloads\pic 1.jpeg",
-        "rotate": -90,
-        "badge": "Memory 01",
-        "caption": "Birthday sash energy & main-character smiles ✨",
+        "badge": "Reason 01",
+        "title": "Main-Character Energy ✨",
+        "note": "You walk into any room and immediately make the atmosphere warmer and brighter.",
     },
     {
-        "path": r"C:\Users\DELL\Downloads\pic 2.jpeg",
-        "rotate": 0,
-        "badge": "Memory 02",
-        "caption": "Always having each other's back—literally 🤍",
+        "badge": "Reason 02",
+        "title": "Always Having My Back 🤍",
+        "note": "Whether it's a quick vent or a big decision, I know I can count on you.",
     },
     {
-        "path": r"C:\Users\DELL\Downloads\pic 3.jpeg",
-        "rotate": -90,
-        "badge": "Memory 03",
-        "caption": "Every hangout turns into our favorite story 🌸",
+        "badge": "Reason 03",
+        "title": "Effortless Hangouts 🌸",
+        "note": "Even doing nothing turns into the best stories and hardest laughs.",
     },
     {
-        "path": r"C:\Users\DELL\Downloads\pic 4.jpeg",
-        "rotate": 0,
-        "badge": "Memory 04",
-        "caption": "Side by side through busy days and big laughs ☕",
+        "badge": "Reason 04",
+        "title": "Genuine Kindness 🌷",
+        "note": "The way you care for people around you is one of your best traits.",
     },
-    {
-        "path": r"C:\Users\DELL\Downloads\pic 5.jpeg",
-        "rotate": -90,
-        "badge": "Memory 05",
-        "caption": "Soft moments & best-friend warmth forever 🌷",
-    },
+]
+
+BIRTHDAY_COUPONS = [
+    "☕ One free coffee, chai, or treat on my tab",
+    "🎬 Movie night / hangout picking 100% your choice",
+    "🎧 Unlimited emergency listening & pep-talk pass",
 ]
 
 st.set_page_config(
@@ -125,15 +119,16 @@ st.markdown(
             max-width: 260px;
         }
 
-        .memory-tile {
+        .reason-tile {
             background: #FAF6F0;
             border: 1.5px solid #D2BC9B;
             border-radius: 18px;
-            padding: 10px 10px 14px 10px;
+            padding: 14px 16px;
             box-shadow: 0 8px 18px rgba(15, 32, 61, 0.1);
-            margin-bottom: 16px;
+            margin-bottom: 14px;
+            min-height: 135px;
         }
-        .memory-badge {
+        .reason-badge {
             display: inline-block;
             background: #0F203D;
             color: #F4E2C4;
@@ -143,12 +138,18 @@ st.markdown(
             text-transform: uppercase;
             padding: 3px 9px;
             border-radius: 999px;
-            margin-top: 8px;
+            margin-bottom: 8px;
         }
-        .memory-caption {
-            font-size: 0.9rem;
+        .reason-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: #0F203D;
+            margin-bottom: 4px;
+        }
+        .reason-note {
+            font-size: 0.92rem;
             color: #162B4E;
-            margin-top: 6px;
             line-height: 1.45;
         }
 
@@ -195,32 +196,23 @@ st.markdown(
 
 # --- SESSION STATE ---
 defaults = {
-    "step": "passcode",  # passcode -> invite -> greeting -> memories -> envelope -> letter -> cake -> hug -> finale
+    "step": "passcode",  # passcode -> invite -> greeting -> reasons -> envelope -> letter -> cake -> hug -> finale
     "entered_pin": "",
     "wrong_pin": False,
     "declined_count": 0,
     "envelope_open": False,
     "candles_blown": False,
     "hug_accepted": False,
+    "claimed_coupon": None,
 }
 for k, v in defaults.items():
     if k not in st.session_state:
         st.session_state[k] = v
 
-STEPS_ORDER = ["passcode", "invite", "greeting", "memories", "envelope", "letter", "cake", "hug", "finale"]
+STEPS_ORDER = ["passcode", "invite", "greeting", "reasons", "envelope", "cake", "hug", "finale"]
 
 def go(step_name: str):
     st.session_state.step = step_name
-
-@st.cache_data(show_spinner=False)
-def load_photo(path: str, rotate_deg: int):
-    if not os.path.exists(path):
-        return None
-    with Image.open(path) as im:
-        im = im.convert("RGB")
-        if rotate_deg != 0:
-            im = im.rotate(rotate_deg, expand=True)
-        return im
 
 # --- TOP BANNER & PROGRESS ---
 st.markdown(
@@ -237,7 +229,7 @@ current_idx = STEPS_ORDER.index(st.session_state.step) + 1
 st.progress(current_idx / len(STEPS_ORDER))
 
 # =========================================================
-# 1. PASSCODE SCREEN (Matches Video Keypad Unlock)
+# 1. PASSCODE SCREEN
 # =========================================================
 if st.session_state.step == "passcode":
     st.markdown(
@@ -258,7 +250,6 @@ if st.session_state.step == "passcode":
     if st.session_state.wrong_pin:
         st.error("WRONG PASSCODE! Try again.")
 
-    # 3x3 + 0/Clear/Unlock keypad
     rows = [["1", "2", "3"], ["4", "5", "6"], ["7", "8", "9"]]
     for r_idx, row in enumerate(rows):
         cols = st.columns(3)
@@ -326,7 +317,7 @@ elif st.session_state.step == "invite":
     st.markdown("</div>", unsafe_allow_html=True)
 
 # =========================================================
-# 3. BIRTHDAY GREETING CARD + MEMORIES BUTTON
+# 3. BIRTHDAY GREETING CARD
 # =========================================================
 elif st.session_state.step == "greeting":
     st.markdown(
@@ -335,49 +326,55 @@ elif st.session_state.step == "greeting":
             <div style="font-size: 3.6rem;">🎂🎉</div>
             <h2 style="font-size: 2.3rem; margin: 8px 0;">Happy Birthday, Best Friend!</h2>
             <p style="font-size: 1.05rem; color: #263859; max-width: 520px; margin: 0 auto 20px auto;">
-                Today is all about celebrating you, your kindness, and every memory we have made together.
+                Today is all about celebrating you, your kindness, and another great year ahead.
             </p>
         """,
         unsafe_allow_html=True,
     )
-    if st.button("📸 Memories"):
-        go("memories")
+    if st.button("🌟 Bestie Highlights & Coupons"):
+        go("reasons")
         st.rerun()
     st.markdown("</div>", unsafe_allow_html=True)
 
 # =========================================================
-# 4. OUR MEMORIES GRID (All 5 Local Photos)
+# 4. BESTIE HIGHLIGHTS & BIRTHDAY COUPONS (Replaces Photos)
 # =========================================================
-elif st.session_state.step == "memories":
+elif st.session_state.step == "reasons":
     st.markdown(
         """
         <div class="phone-card">
-            <h2 style="text-align: center; font-size: 2.1rem; margin-bottom: 4px;">Our Little Memory Wall 🤍</h2>
+            <h2 style="text-align: center; font-size: 2.1rem; margin-bottom: 4px;">Why You're Iconic 🤍</h2>
             <p style="text-align: center; color: #3D4F6E; margin-bottom: 18px;">
-                Five favorite snapshots of us together.
+                A few reasons you're the best, plus a birthday perk to claim.
             </p>
         """,
         unsafe_allow_html=True,
     )
 
     grid = st.columns(2)
-    for idx, item in enumerate(LOCAL_PHOTOS):
+    for idx, item in enumerate(BESTIE_REASONS):
         with grid[idx % 2]:
-            img = load_photo(item["path"], item["rotate"])
-            st.markdown('<div class="memory-tile">', unsafe_allow_html=True)
-            if img is not None:
-                st.image(img, use_container_width=True)
-            else:
-                st.warning(f"Missing file: {item['path']}")
             st.markdown(
                 f"""
-                <span class="memory-badge">{item['badge']}</span>
-                <div class="memory-caption">{item['caption']}</div>
+                <div class="reason-tile">
+                    <span class="reason-badge">{item['badge']}</span>
+                    <div class="reason-title">{item['title']}</div>
+                    <div class="reason-note">{item['note']}</div>
+                </div>
                 """,
                 unsafe_allow_html=True,
             )
-            st.markdown("</div>", unsafe_allow_html=True)
 
+    st.markdown("<h3 style='text-align: center; margin-top: 12px;'>Claim One Birthday Coupon 🎟️</h3>", unsafe_allow_html=True)
+    for idx, coupon in enumerate(BIRTHDAY_COUPONS):
+        if st.button(coupon, key=f"coupon_{idx}"):
+            st.session_state.claimed_coupon = coupon
+            st.rerun()
+
+    if st.session_state.claimed_coupon:
+        st.success(f"Claimed: {st.session_state.claimed_coupon}")
+
+    st.markdown("<br>", unsafe_allow_html=True)
     if st.button("💌 Read Birthday Letter"):
         go("envelope")
         st.rerun()
