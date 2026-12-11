@@ -27,9 +27,9 @@ BESTIE_REASONS = [
 ]
 
 BIRTHDAY_COUPONS = [
-    "☕ One free coffee, chai, or treat on my tab",
-    "🎬 Movie night / hangout picking 100% your choice",
     "🎧 Unlimited emergency listening & pep-talk pass",
+    "👑 Official Birthday VIP right to skip any small favor",
+    "🌟 One custom birthday surprise of your choice this year",
 ]
 
 st.set_page_config(
@@ -174,6 +174,16 @@ st.markdown(
             margin: 14px 0;
         }
 
+        .wish-item {
+            background: #FAF6F0;
+            border-left: 4px solid #0F203D;
+            border-radius: 12px;
+            padding: 10px 14px;
+            margin-bottom: 10px;
+            color: #0F203D;
+            font-size: 0.95rem;
+        }
+
         div.stButton > button {
             background: linear-gradient(135deg, #0F203D 0%, #1E3868 100%);
             color: #FAF6F0;
@@ -196,7 +206,7 @@ st.markdown(
 
 # --- SESSION STATE ---
 defaults = {
-    "step": "passcode",  # passcode -> invite -> greeting -> reasons -> envelope -> letter -> cake -> hug -> finale
+    "step": "passcode",  # passcode -> invite -> greeting -> reasons -> envelope -> wish_jar -> cake -> hug -> finale
     "entered_pin": "",
     "wrong_pin": False,
     "declined_count": 0,
@@ -204,12 +214,13 @@ defaults = {
     "candles_blown": False,
     "hug_accepted": False,
     "claimed_coupon": None,
+    "saved_wishes": ["More peace, confidence, and big wins this year ✨"],
 }
 for k, v in defaults.items():
     if k not in st.session_state:
-        st.session_state[k] = v
+        st.session_state[k] = list(v) if isinstance(v, list) else v
 
-STEPS_ORDER = ["passcode", "invite", "greeting", "reasons", "envelope", "cake", "hug", "finale"]
+STEPS_ORDER = ["passcode", "invite", "greeting", "reasons", "envelope", "wish_jar", "cake", "hug", "finale"]
 
 def go(step_name: str):
     st.session_state.step = step_name
@@ -337,7 +348,7 @@ elif st.session_state.step == "greeting":
     st.markdown("</div>", unsafe_allow_html=True)
 
 # =========================================================
-# 4. BESTIE HIGHLIGHTS & BIRTHDAY COUPONS (Replaces Photos)
+# 4. BESTIE HIGHLIGHTS & BIRTHDAY COUPONS
 # =========================================================
 elif st.session_state.step == "reasons":
     st.markdown(
@@ -417,14 +428,48 @@ elif st.session_state.step == "envelope":
             """,
             unsafe_allow_html=True,
         )
-        if st.button("🎂 Something Special (Birthday Cake)"):
-            go("cake")
+        if st.button("🫙 Open Birthday Wish Jar"):
+            go("wish_jar")
             st.rerun()
 
     st.markdown("</div>", unsafe_allow_html=True)
 
 # =========================================================
-# 6. MAKE A BIRTHDAY WISH (Blow Candles)
+# 6. NEW PAGE: BIRTHDAY WISH JAR FOR HER
+# =========================================================
+elif st.session_state.step == "wish_jar":
+    st.markdown(
+        """
+        <div class="phone-card">
+            <div style="text-align: center; font-size: 3.3rem;">🫙✨</div>
+            <h2 style="text-align: center; font-size: 2.1rem; margin: 6px 0;">Your Birthday Wish Jar</h2>
+            <p style="text-align: center; color: #3D4F6E; margin-bottom: 16px;">
+                Drop a goal, prayer, or dream you want for this year into your jar.
+            </p>
+        """,
+        unsafe_allow_html=True,
+    )
+
+    new_wish = st.text_input("Write a wish for this year", placeholder="e.g., Acing my goals and traveling more...")
+    if st.button("➕ Add Wish to Jar"):
+        if new_wish.strip():
+            st.session_state.saved_wishes.append(new_wish.strip())
+            st.rerun()
+        else:
+            st.warning("Type a wish first before adding it to the jar.")
+
+    st.markdown("<h3 style='margin-top: 16px;'>Wishes Inside Your Jar 🌟</h3>", unsafe_allow_html=True)
+    for idx, wish in enumerate(st.session_state.saved_wishes, start=1):
+        st.markdown(f'<div class="wish-item"><b>Wish {idx}:</b> {wish}</div>', unsafe_allow_html=True)
+
+    if st.button("🎂 Something Special (Birthday Cake)"):
+        go("cake")
+        st.rerun()
+
+    st.markdown("</div>", unsafe_allow_html=True)
+
+# =========================================================
+# 7. MAKE A BIRTHDAY WISH (Blow Candles)
 # =========================================================
 elif st.session_state.step == "cake":
     st.markdown(
@@ -467,7 +512,7 @@ elif st.session_state.step == "cake":
     st.markdown("</div>", unsafe_allow_html=True)
 
 # =========================================================
-# 7. VIRTUAL HUG & PLAYFUL POP-UP
+# 8. VIRTUAL HUG & PLAYFUL POP-UP
 # =========================================================
 elif st.session_state.step == "hug":
     st.markdown(
@@ -500,7 +545,7 @@ elif st.session_state.step == "hug":
     st.markdown("</div>", unsafe_allow_html=True)
 
 # =========================================================
-# 8. FINALE & REPLAY
+# 9. FINALE & REPLAY
 # =========================================================
 elif st.session_state.step == "finale":
     st.markdown(
@@ -521,6 +566,6 @@ elif st.session_state.step == "finale":
     with c2:
         if st.button("🔄 Replay From Start"):
             for k, v in defaults.items():
-                st.session_state[k] = v
+                st.session_state[k] = list(v) if isinstance(v, list) else v
             st.rerun()
     st.markdown("</div>", unsafe_allow_html=True)
